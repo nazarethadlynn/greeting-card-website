@@ -5,11 +5,51 @@ box-sizing:border-box;
 font-family:'Poppins',sans-serif;
 }
 
-body{
+/* body{
 background:#f7f8fc;
 color:#333;
+} */
+body{
+background:linear-gradient(135deg,#f7f8fc,#eef1ff,#fff0f6);
+color:#333;
+min-height:100vh;
+overflow-x:hidden;
+position:relative;
 }
 
+/* animated gradient background */
+
+body::before{
+content:"";
+position:fixed;
+top:-200px;
+left:-200px;
+width:600px;
+height:600px;
+background:radial-gradient(circle,#ff2f7a33,transparent 70%);
+filter:blur(80px);
+animation:floatbg 18s infinite linear;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-200px;
+right:-200px;
+width:600px;
+height:600px;
+background:radial-gradient(circle,#7a5cff33,transparent 70%);
+filter:blur(80px);
+animation:floatbg 22s infinite linear reverse;
+z-index:-1;
+}
+
+@keyframes floatbg{
+0%{transform:translate(0,0)}
+50%{transform:translate(120px,60px)}
+100%{transform:translate(0,0)}
+}
 
 /* NAVBAR */
 
@@ -47,19 +87,49 @@ align-items:center;
 padding:22px 60px;
 
 }
-
 /* LOGO */
 
 .logo{
 
-font-size:26px;   /* bigger logo */
+font-size:28px;
 font-weight:700;
-color:#ff4f8b;
-text-decoration:none;
 
 display:flex;
 align-items:center;
-gap:8px;
+gap:10px;
+
+text-decoration:none;
+
+}
+
+/* Gift Icon */
+
+.logo-icon{
+
+font-size:26px;
+
+}
+
+/* Gradient Logo Text */
+
+.logo-text{
+
+background:linear-gradient(90deg,#0622d9,#85087f);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+letter-spacing:0.5px;
+
+}
+
+/* Glow effect */
+
+.logo-text:hover{
+
+filter:drop-shadow(0px 3px 8px rgba(255,80,140,0.35));
+
+transition:0.3s;
 
 }
 
@@ -172,153 +242,230 @@ padding:10px 24px;
 }
 
 
-/* HERO SECTION */
+
+
+/* ===============================
+MODERN HERO (REDUCED HEIGHT)
+=============================== */
 
 .hero{
 
 position:relative;
 
-/* push hero slightly down from header */
-margin:80px auto;
+margin:40px auto;   /* slightly less top space */
 
-/* center hero container */
 max-width:1200px;
 
-/* keep same design */
+/* reduced height */
 padding:70px 80px;
+
+border-radius:30px;
 
 background:linear-gradient(135deg,#ff2f7a,#ff6fa3);
 
-border-radius:25px;
+box-shadow:
+0 25px 70px rgba(0,0,0,0.18);
 
-/* smooth shadow for card look */
-box-shadow:0 20px 50px rgba(0,0,0,0.12);
-
-/* keeps shapes inside */
 overflow:hidden;
 
 }
 
-/* HERO CONTENT */
+/* glowing orb */
 
-.hero-content{
+.hero-glow{
 
-display:flex;
-align-items:center;
-justify-content:space-between;
+position:absolute;
 
-gap:40px;
+width:450px;
+height:450px;
 
-max-width:1100px;
-margin:auto;
+background:radial-gradient(circle,#ffffff55,transparent 70%);
+
+top:-140px;
+right:-140px;
+
+filter:blur(80px);
 
 }
 
-/* HERO TEXT */
+/* layout */
 
-.hero-text{
+.hero-container{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+gap:50px;
+
+}
+
+/* left text */
+
+.hero-left{
 max-width:520px;
 }
 
-/* TITLE */
+/* title */
 
-.hero h1{
+.hero-left h1{
 
-font-size:46px;
+font-size:48px;
 font-weight:700;
+line-height:1.1;
 
-line-height:1.2;
+color:white;
 
-margin-bottom:16px;
-
-background:linear-gradient(90deg,#ffffff,#ffd8e8);
-
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
+margin-bottom:18px;
 
 }
 
-/* DESCRIPTION */
+.hero-left span{
+color:#ffe2ee;
+}
 
-.hero p{
+/* paragraph */
+
+.hero-left p{
 
 font-size:16px;
+color:#ffe9f2;
 
-margin-bottom:28px;
-
-opacity:.95;
+margin-bottom:26px;
 
 }
 
-/* BUTTONS */
+/* buttons */
 
 .hero-buttons{
 
 display:flex;
-gap:20px;
-align-items:center;
+gap:16px;
+
+margin-bottom:24px;
 
 }
 
-/* HERO IMAGE */
+/* stats */
 
-.hero-image img{
+.hero-stats{
 
-width:340px;
+display:flex;
+gap:35px;
 
-animation:float 4s ease-in-out infinite;
-
-}
-
-/* FLOAT ANIMATION */
-
-@keyframes float{
-
-0%{ transform:translateY(0px); }
-
-50%{ transform:translateY(-10px); }
-
-100%{ transform:translateY(0px); }
+color:white;
 
 }
 
-/* BACKGROUND SHAPES */
+.hero-stats h3{
+font-size:22px;
+}
 
-.hero::before{
+/* right side preview */
 
-content:"";
+.hero-right{
+
+position:relative;
+
+width:380px;
+height:240px;   /* reduced height */
+
+}
+
+/* floating cards */
+
+.card-preview{
 
 position:absolute;
 
-width:350px;
-height:350px;
+background:white;
 
-background:rgba(255,255,255,0.08);
+padding:18px 24px;
 
-border-radius:50%;
+border-radius:16px;
 
-top:-120px;
-right:-80px;
+font-weight:600;
+
+box-shadow:
+0 18px 40px rgba(0,0,0,0.18);
+
+animation:floatCard 6s ease-in-out infinite;
+
+}
+
+/* positions */
+
+.card1{
+
+top:0;
+left:30px;
+
+animation-delay:0s;
 
 }
 
-.hero::after{
+.card2{
 
-content:"";
+top:90px;
+right:10px;
 
-position:absolute;
-
-width:280px;
-height:280px;
-
-background:rgba(255,255,255,0.05);
-
-border-radius:50%;
-
-bottom:-120px;
-left:-60px;
+animation-delay:1s;
 
 }
+
+.card3{
+
+bottom:0;
+left:100px;
+
+animation-delay:2s;
+
+}
+
+/* floating animation */
+
+@keyframes floatCard{
+
+0%{transform:translateY(0)}
+
+50%{transform:translateY(-12px)}
+
+100%{transform:translateY(0)}
+
+}
+
+/* responsive */
+
+@media(max-width:900px){
+
+.hero-container{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-right{
+margin-top:25px;
+}
+
+.hero-left h1{
+font-size:36px;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* RESPONSIVE HERO */
 
@@ -479,7 +626,9 @@ margin:0 auto;
 
 }
 
-/* CATEGORY CARD */
+/* =========================
+   3D CATEGORY CARD
+========================= */
 
 .category-card{
 
@@ -493,67 +642,74 @@ cursor:pointer;
 
 display:block;
 
-box-shadow:0 12px 35px rgba(0,0,0,0.08);
-
-transition:all .35s ease;
-
 height:320px;
 
+transition:all .45s cubic-bezier(.2,.8,.2,1);
+
+box-shadow:0 15px 45px rgba(0,0,0,0.12);
+
 }
+
+/* Apple style hover */
 
 .category-card:hover{
 
-transform:translateY(-10px);
+transform:
+translateY(-14px)
+scale(1.05);
 
-box-shadow:0 30px 60px rgba(0,0,0,0.18);
+box-shadow:
+0 35px 80px rgba(0,0,0,0.25);
 
 }
 
-/* CATEGORY IMAGE */
+/* image zoom */
 
 .category-card img{
 
 width:100%;
-
 height:100%;
-
 object-fit:cover;
 
-transition:transform .5s ease;
+transition:transform .6s ease;
 
 }
 
 .category-card:hover img{
 
-transform:scale(1.05);
+transform:scale(1.12);
 
 }
 
-/* CATEGORY OVERLAY */
+/* OVERLAY */
 
 .category-overlay{
 
 position:absolute;
 
 bottom:0;
+left:0;
 
 width:100%;
+height:100%;
+
+display:flex;
+align-items:flex-end;
 
 padding:24px;
 
-background:linear-gradient(transparent,rgba(0,0,0,0.85));
+background:linear-gradient(
+transparent,
+rgba(0,0,0,0.75)
+);
 
 color:white;
 
-display:flex;
-
-align-items:flex-end;
-
-height:100%;
+transform:translateZ(40px);
 
 }
 
-/* CATEGORY TITLE */
+/* TITLE */
 
 .category-overlay h3{
 
@@ -562,6 +718,8 @@ font-size:22px;
 font-weight:600;
 
 letter-spacing:.3px;
+
+transform:translateZ(60px);
 
 }
 /* =========================
@@ -624,7 +782,7 @@ gap:30px;
 
 
 
-.feature-card{
+/* .feature-card{
 
 background:white;
 
@@ -643,6 +801,36 @@ transition:0.3s;
 transform:translateY(-10px);
 
 box-shadow:0 25px 50px rgba(0,0,0,0.12);
+
+} */
+
+.feature-card{
+
+backdrop-filter:blur(12px);
+
+background:rgba(255,255,255,0.65);
+
+border-radius:20px;
+
+padding:40px;
+
+border:1px solid rgba(255,255,255,0.6);
+
+box-shadow:
+0 10px 35px rgba(0,0,0,0.08);
+
+transition:all .35s ease;
+
+}
+
+/* Apple hover animation */
+
+.feature-card:hover{
+
+transform:translateY(-12px) scale(1.04);
+
+box-shadow:
+0 25px 60px rgba(0,0,0,0.15);
 
 }
 
@@ -683,7 +871,7 @@ margin-top:60px;
 
 /* CREATE CARD */
 
-.creator-page{
+/* .creator-page{
 padding:120px 20px;
 display:flex;
 justify-content:center;
@@ -695,6 +883,49 @@ background:white;
 padding:40px;
 border-radius:18px;
 box-shadow:0 20px 40px rgba(0,0,0,0.08);
+} */
+
+/* =========================
+CREATE CARD PAGE
+========================= */
+
+.creator-page{
+
+display:flex;
+justify-content:center;
+align-items:flex-start;
+
+/* reduced gap from header */
+padding:40px 20px 80px 20px;
+
+}
+
+/* CARD */
+
+.creator-card{
+
+width:600px;
+
+background:white;
+
+padding:40px;
+
+border-radius:18px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.08);
+
+transition:.3s; 
+
+}
+
+/* subtle hover lift */
+
+.creator-card:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 30px 60px rgba(0,0,0,0.12);
+
 }
 
 .creator-card h2{
@@ -1111,3 +1342,149 @@ border-radius:10px;
 transition:.4s;
 
 }
+
+
+
+
+
+
+
+
+/* ====================================
+GLOBAL FLOATING SIDE ANIMATIONS
+==================================== */
+
+/* container */
+body::marker{
+content:"";
+}
+
+/* floating objects */
+
+.floating-objects{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+/* floating shapes */
+
+.float-shape{
+position:absolute;
+border-radius:50%;
+filter:blur(40px);
+opacity:.35;
+}
+
+/* pink blob */
+
+.shape-a{
+width:220px;
+height:220px;
+background:#ff2f7a;
+left:4%;
+top:20%;
+animation:floatA 14s ease-in-out infinite;
+}
+
+/* purple blob */
+
+.shape-b{
+width:200px;
+height:200px;
+background:#7a5cff;
+right:4%;
+top:40%;
+animation:floatB 18s ease-in-out infinite;
+}
+
+/* light pink */
+
+.shape-c{
+width:180px;
+height:180px;
+background:#ff9ac4;
+left:8%;
+bottom:10%;
+animation:floatC 16s ease-in-out infinite;
+}
+
+/* blue */
+
+.shape-d{
+width:170px;
+height:170px;
+background:#6fa8ff;
+right:6%;
+bottom:12%;
+animation:floatD 20s ease-in-out infinite;
+}
+
+/* animations */
+
+@keyframes floatA{
+0%{transform:translateY(0)}
+50%{transform:translateY(-60px)}
+100%{transform:translateY(0)}
+}
+
+@keyframes floatB{
+0%{transform:translateY(0)}
+50%{transform:translateY(70px)}
+100%{transform:translateY(0)}
+}
+
+@keyframes floatC{
+0%{transform:translateY(0)}
+50%{transform:translateY(-50px)}
+100%{transform:translateY(0)}
+}
+
+@keyframes floatD{
+0%{transform:translateY(0)}
+50%{transform:translateY(60px)}
+100%{transform:translateY(0)}
+}
+
+/* floating icons */
+
+.float-icon{
+position:absolute;
+font-size:28px;
+opacity:.35;
+animation:iconFloat 10s linear infinite;
+}
+
+.icon-heart{
+left:2%;
+top:50%;
+}
+
+.icon-gift{
+right:3%;
+top:25%;
+}
+
+.icon-star{
+left:5%;
+bottom:25%;
+}
+
+.icon-balloon{
+right:4%;
+bottom:30%;
+}
+
+@keyframes iconFloat{
+0%{transform:translateY(0)}
+50%{transform:translateY(-30px)}
+100%{transform:translateY(0)}
+}
+
+
+

@@ -26,7 +26,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body>
 <?php include "includes/header.php"; ?>
 
-
+<!-- 
 <section class="hero">
 
 <div class="hero-content">
@@ -68,6 +68,76 @@ Browse Cards
 <div class="hero-shape shape1"></div>
 <div class="hero-shape shape2"></div>
 <div class="hero-shape shape3"></div>
+
+</section> -->
+<section class="hero">
+
+<div class="hero-glow"></div>
+
+<div class="hero-container">
+
+<div class="hero-left">
+
+<h1>
+Create <span>Magical</span><br>
+Greeting Cards
+</h1>
+
+<p>
+Design stunning digital greeting cards with photos, music and personal
+messages. Share instantly with friends and family anywhere.
+</p>
+
+<div class="hero-buttons">
+
+<a href="create-card.php" class="btn-primary">
+✨ Create Card
+</a>
+
+<a href="#categories" class="btn-secondary">
+Browse Cards
+</a>
+
+</div>
+
+<div class="hero-stats">
+
+<div>
+<h3>10K+</h3>
+<p>Cards Created</p>
+</div>
+
+<div>
+<h3>50+</h3>
+<p>Templates</p>
+</div>
+
+<div>
+<h3>Instant</h3>
+<p>Sharing</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="card-preview card1">
+💖 Love Card
+</div>
+
+<div class="card-preview card2">
+🎂 Birthday Card
+</div>
+
+<div class="card-preview card3">
+🎉 Celebration
+</div>
+
+</div>
+
+</div>
 
 </section>
 
@@ -149,6 +219,37 @@ const nav = document.getElementById("nav-links");
 menu.addEventListener("click", () => {
 nav.classList.toggle("active");
 });
+
+const cards = document.querySelectorAll(".category-card");
+
+cards.forEach(card => {
+
+card.addEventListener("mousemove",(e)=>{
+
+const rect = card.getBoundingClientRect();
+
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+const centerX = rect.width/2;
+const centerY = rect.height/2;
+
+const rotateX = (y-centerY)/15;
+const rotateY = (centerX-x)/15;
+
+card.style.transform =
+`rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform="rotateX(0) rotateY(0) scale(1)";
+
+});
+
+});
+
 
 </script>
 </body>

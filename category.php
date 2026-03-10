@@ -24,47 +24,124 @@ die("Category not found");
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+/* GRID */
 
 .template-grid{
+
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-padding:40px;
-max-width:1000px;
-margin:auto;
+
+/* bigger cards */
+grid-template-columns:repeat(auto-fit,minmax(500px,600px));
+
+justify-content:center;
+
+gap:40px;
+
+width:100%;
+
+padding:30px 15px;
+
 }
+
+/* CARD */
 
 .template-card{
+
 background:white;
-border-radius:16px;
+
+border-radius:20px;
+
 overflow:hidden;
-box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+box-shadow:0 20px 45px rgba(0,0,0,0.12);
+
 text-align:center;
-padding:20px;
+
+padding:22px;
+
+transition:.3s;
+
+/* increased card width */
+max-width:600px;
+
+width:100%;
+
 }
+
+.template-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 35px 70px rgba(0,0,0,0.18);
+
+}
+
+/* IMAGE */
 
 .template-card img{
+
 width:100%;
-border-radius:12px;
-margin-bottom:15px;
+
+/* bigger image */
+height:380px;
+
+object-fit:cover;
+
+border-radius:14px;
+
 }
+
+/* BUTTON */
 
 .template-card a{
+
 display:inline-block;
-margin-top:10px;
+
+margin-top:20px;
+
 background:#ff2f7a;
+
 color:white;
-padding:10px 18px;
-border-radius:8px;
+
+padding:14px 28px;
+
+border-radius:12px;
+
 text-decoration:none;
+
+font-weight:600;
+
+font-size:16px;
+
+transition:.25s;
+
 }
 
+.template-card a:hover{
+
+background:#e81f66;
+
+}
+
+/* TITLE */
+
+.category-title{
+
+text-align:center;
+
+margin-top:50px;
+
+font-size:36px;
+
+font-weight:600;
+
+}
 </style>
 
 </head>
 
 <body>
-
+<?php include "includes/header.php"; ?>
 <h1 style="text-align:center;margin-top:40px;">
 <?php echo htmlspecialchars($category['name']); ?> Cards
 </h1>

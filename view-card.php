@@ -30,7 +30,10 @@ $url = "http://localhost/greeting-card/card/".$card['card_code'];
 
 <title>Greeting Card</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <link rel="stylesheet" href="../assets/css/style.css">
+
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
 
@@ -45,19 +48,30 @@ margin:0;
 /* CENTER WRAPPER */
 
 .card-wrapper{
+
 display:flex;
 justify-content:center;
 align-items:center;
+
 min-height:100vh;
-padding:40px;
+
+/* IMPORTANT: small padding so mobile can expand */
+padding:15px;
+
 }
 
 /* CARD */
 
 .card{
 
-width:500px;
+/* Desktop size */
+width:520px;
+
+/* Prevent overflow */
+max-width:100%;
+
 padding:40px;
+
 border-radius:22px;
 
 background:linear-gradient(135deg,#1c1c1c,#2f2f2f);
@@ -79,6 +93,7 @@ margin-bottom:10px;
 
 .card p{
 margin-bottom:10px;
+font-size:15px;
 }
 
 /* IMAGE */
@@ -113,6 +128,8 @@ font-weight:500;
 cursor:pointer;
 border:none;
 
+font-size:14px;
+
 }
 
 .whatsapp{background:#25D366;}
@@ -133,6 +150,78 @@ font-size:13px;
 opacity:.8;
 }
 
+/* =========================
+   MOBILE RESPONSIVE FIX
+========================= */
+
+@media (max-width:768px){
+
+.card-wrapper{
+
+/* remove centering compression */
+align-items:flex-start;
+
+padding:10px;
+
+}
+
+/* BIG MOBILE CARD */
+
+.card{
+
+width:100%;
+
+/* make it almost full screen */
+min-height:90vh;
+
+padding:30px 22px;
+
+border-radius:18px;
+
+/* nicer mobile layout */
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+}
+
+/* title */
+
+.card h2{
+font-size:24px;
+}
+
+/* buttons bigger for touch */
+
+.btn{
+
+font-size:15px;
+padding:12px 16px;
+
+}
+
+.share-buttons{
+
+gap:8px;
+
+}
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width:420px){
+
+.card{
+padding:24px 18px;
+}
+
+.card h2{
+font-size:22px;
+}
+
+}
+
 </style>
 
 </head>
@@ -141,7 +230,6 @@ opacity:.8;
 
 <div class="card-wrapper">
 
-<!-- IMPORTANT: only one card element -->
 <div class="card" id="captureCard">
 
 <h2>Hello <?php echo htmlspecialchars($card['receiver_name']); ?> 💌</h2>
@@ -214,7 +302,6 @@ function downloadCard(){
 
 const card = document.getElementById("captureCard");
 
-/* clone card to avoid duplication bug */
 const clone = card.cloneNode(true);
 clone.style.position="absolute";
 clone.style.left="-9999px";
@@ -235,13 +322,12 @@ clone.remove()
 });
 
 }
+
 confetti({
 particleCount:150,
 spread:70,
 origin:{y:0.6}
 });
-
-
 
 window.addEventListener("click",function(){
 
@@ -252,6 +338,7 @@ iframe.src=iframe.src;
 }
 
 },{once:true})
+
 </script>
 
 </body>

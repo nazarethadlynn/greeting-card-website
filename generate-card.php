@@ -3,10 +3,7 @@
 require "includes/database.php";
 require "includes/functions.php";
 
-/* GENERATE UNIQUE CARD CODE */
 $code = generateCode();
-
-/* GET FORM DATA */
 
 $sender   = trim($_POST['sender_name'] ?? '');
 $receiver = trim($_POST['receiver_name'] ?? '');
@@ -18,10 +15,7 @@ if($sender=='' || $receiver==''){
 die("Sender and Receiver required");
 }
 
-
-/* -------------------------
-   Convert YouTube Link
-------------------------- */
+/* Convert YouTube */
 
 if(strpos($music_url,"youtube.com") !== false){
 
@@ -33,10 +27,7 @@ $music_url = "https://www.youtube.com/embed/".$yt['v']."?autoplay=1&loop=1&playl
 
 }
 
-
-/* -------------------------
-   Convert Spotify Link
-------------------------- */
+/* Convert Spotify */
 
 if(strpos($music_url,"spotify.com") !== false){
 
@@ -52,10 +43,7 @@ $music_url = "https://open.spotify.com/embed/track/".$id;
 
 }
 
-
-/* -------------------------
-   IMAGE UPLOAD
-------------------------- */
+/* IMAGE UPLOAD */
 
 $imageName = null;
 
@@ -80,21 +68,15 @@ move_uploaded_file($tmpName,$uploadPath);
 
 }
 
-/* -------------------------
-   INSERT INTO DATABASE
-------------------------- */
+/* INSERT */
 
 $stmt=$conn->prepare("
-
 INSERT INTO cards
 (card_code,sender_name,receiver_name,message,image,music_url,category_id)
-
 VALUES (?,?,?,?,?,?,?)
-
 ");
 
 $stmt->execute([
-
 $code,
 $sender,
 $receiver,
@@ -102,13 +84,7 @@ $message,
 $imageName,
 $music_url,
 $category
-
 ]);
-
-
-/* -------------------------
-   Generate Card Link
-------------------------- */
 
 $link="http://localhost/Greeting-card/card/".$code;
 
@@ -122,41 +98,180 @@ $link="http://localhost/Greeting-card/card/".$code;
 <title>Card Created</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
 <link rel="stylesheet" href="assets/css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+.success-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:90vh;
+padding:40px;
+}
+
+.success-card{
+
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(14px);
+
+border-radius:24px;
+
+padding:45px;
+
+width:480px;
+
+text-align:center;
+
+box-shadow:
+0 25px 70px rgba(0,0,0,0.15);
+
+animation:cardPop .6s ease;
+}
+
+@keyframes cardPop{
+0%{transform:scale(.85);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+.success-icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.success-card h2{
+font-size:26px;
+margin-bottom:6px;
+}
+
+.success-card p{
+color:#666;
+margin-bottom:20px;
+}
+
+.link-box{
+
+display:flex;
+gap:10px;
+margin-bottom:20px;
+
+}
+
+.link-box input{
+
+flex:1;
+
+padding:12px;
+
+border-radius:8px;
+
+border:1px solid #ddd;
+
+font-size:14px;
+
+}
+
+.copy-btn{
+
+background:#eee;
+
+border:none;
+
+padding:12px 16px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:500;
+
+}
+
+.copy-btn:hover{
+background:#ddd;
+}
+
+.whatsapp-btn{
+
+display:inline-block;
+
+background:linear-gradient(135deg,#25D366,#16b554);
+
+color:white;
+
+padding:12px 24px;
+
+border-radius:10px;
+
+text-decoration:none;
+
+font-weight:600;
+
+margin-right:10px;
+
+}
+
+.view-btn{
+
+display:block;
+
+margin-top:20px;
+
+background:#ff2f7a;
+
+color:white;
+
+padding:14px;
+
+border-radius:12px;
+
+text-decoration:none;
+
+font-weight:600;
+
+transition:.3s;
+}
+
+.view-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+</style>
 
 </head>
 
 <body>
 
-<div class="card-view">
+<div class="success-wrapper">
 
-<div class="card-box">
+<div class="success-card">
 
-<h2>🎉 Card Created Successfully</h2>
+<div class="success-icon">🎉</div>
 
-<p>Share this link with your friend</p>
+<h2>Card Created Successfully</h2>
 
-<br>
+<p>Share this special moment with your friend</p>
 
-<input value="<?php echo $link ?>" style="width:100%;padding:10px" readonly>
+<div class="link-box">
 
-<br><br>
+<input id="cardLink" value="<?php echo $link ?>" readonly>
 
-<a class="share-btn"
+<button class="copy-btn" onclick="copyLink()">Copy</button>
+
+</div>
+
+<a class="whatsapp-btn"
 target="_blank"
 href="https://wa.me/?text=<?php echo urlencode($link); ?>">
 Share on WhatsApp
 </a>
 
-<button onclick="copyLink()" style="padding:10px 18px;margin-top:10px">
-Copy Link
-</button>
-
-<br><br>
-
-<a href="<?php echo $link ?>" class="btn-primary">
-View Your Card
+<a href="<?php echo $link ?>" class="view-btn">
+View Your Card →
 </a>
 
 </div>
@@ -166,12 +281,21 @@ View Your Card
 <script>
 
 function copyLink(){
-navigator.clipboard.writeText("<?php echo $link ?>");
+
+let link=document.getElementById("cardLink");
+
+link.select();
+navigator.clipboard.writeText(link.value);
+
 alert("Link copied!");
+
 }
+
+/* Confetti */
+
 confetti({
-particleCount:150,
-spread:70,
+particleCount:180,
+spread:90,
 origin:{y:0.6}
 });
 
